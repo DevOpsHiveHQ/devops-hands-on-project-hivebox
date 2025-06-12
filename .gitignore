@@ -1,0 +1,137 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+*.egg-info/
+.installed.cfg
+*.egg
+pip-wheel-metadata/
+
+# Virtual environments and env files
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+# dotenv files (may contain secrets)
+.env
+.env.* 
+
+# Python cache & test artifacts
+.pytest_cache/
+.cache/
+.coverage
+htmlcov/
+nosetests.xml
+coverage.xml
+junit*.xml
+
+# Logs and debug
+*.log
+logs/
+*.tmp
+*.out
+*.err
+
+# IDE / Editor directories
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Docker
+# If you build local images/tar, ignore them; adjust if you store artifacts
+*.tar
+docker-compose.override.yml
+# Docker credentials/config (ensure not committing)
+*.dockerconfigjson
+
+# Kubernetes / Helm / Kustomize
+# Ignore local Kustomize build dirs or Helm chart releases
+.kube/
+kubectl-debug/
+helm-debug/
+# If you render manifests locally
+*.rendered.yaml
+
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+terraform.tfvars
+terraform.tfvars.json
+# sensitive override files
+secret.tfvars
+*.backup
+
+# Ansible (if used)
+*.retry
+
+# Logs or runtime files from containers, mounts, etc.
+tmp/
+run/
+data/
+
+# CI/CD outputs (e.g., GitHub Actions artifacts)
+.github/workflows/*.cache/
+# Adjust if your CI writes local files
+
+# Certificates or SSH keys (if temporarily placed)
+*.pem
+*.key
+
+# Miscellaneous OS or tool files
+# Vim swap files, Emacs backups, etc.
+*~
+*.swp
+*.swo
+
+# Optional: lock files for Python deps if you generate them locally
+Pipfile.lock
+
+# Optional: coverage and profiling
+.coverage.*
+coverage-report/
+
+# Optional: compiled frontend assets (if any front-end in project)
+node_modules/
+dist/
+build/
+
+# Example: ignore local test or mock data
+test_data/
+mock_responses/
+
+# Ensure this file itself isn't ignored
+!.gitignore

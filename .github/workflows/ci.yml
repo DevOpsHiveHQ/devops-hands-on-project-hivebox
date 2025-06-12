@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    # services:
+        # For testing container, no external DB needed in Phase 3
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.9"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -r requirements-dev.txt
+
+      - name: Lint Python code with Pylint
+        run: |
+          pylint app.py
+          pylint tests/
+
+      - name: Lint Dockerfile with Hadolint
+        uses: hadolint/hadolint-action@v2
+        with:
+          dockerfile: Dockerfile
+
+      - name: Run unit tests
+        run: |
+          pytest --maxfail=1 --disable-warnings -q
+
+      - name: Build Docker image
+        run: |
+          docker build -t hivebox:ci .
+
+      - name: Test /version in container
+        # Run container in background, wait for it, then curl
+        run: |
+          CONTAINER_ID=$(docker run -d -p 8004:8004 hivebox:ci)
+          # Wait a few seconds for startup
+          echo "Waiting for container to start..."
+          sleep 5
+          # Test the endpoint
+          HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8004/version)
+          if [ "$HTTP_CODE" -ne 200 ]; then
+            echo "Expected HTTP 200 from /version, got $HTTP_CODE"
+            docker logs $CONTAINER_ID || true
+            docker rm -f $CONTAINER_ID
+            exit 1
+          fi
+          # Stop container
+          docker rm -f $CONTAINER_ID
+
+      - name: OpenSSF Scorecard
+        uses: ossf/scorecard-action@v1
+        with:
+          # Run security best-practices scan on this repo
+          output: sarif
+      # You may also add uploading SARIF to GitHub Code Scanning if configured
+
+      # Optionally: fail or warn on Scorecard issues. Review reported issues and fix as needed.
