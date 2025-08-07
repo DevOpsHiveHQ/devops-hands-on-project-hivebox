@@ -52,4 +52,18 @@ Here is a pre-start checklist:
 
 ## Implementation
 
-** ADD YOUR IMPLEMENTATION DOCUMENTATION HERE **
+## Testing
+
+```bash
+python main.py
+```
+
+Run with Docker
+```bash
+docker build -t hivebox:0.0.1 .
+docker run --rm hivebox:0.0.1
+```
+
+Expected output:
+
+HiveBox version: 0.0.1
