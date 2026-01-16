@@ -53,3 +53,7 @@ Here is a pre-start checklist:
 ## Implementation
 
 ** ADD YOUR IMPLEMENTATION DOCUMENTATION HERE **
+For testing applicaton, you will need:
+- build docker image with docker build . -t hivebox:latest
+- run application with docker run hivebox
+- If you can see app version in output - then everything is fine
